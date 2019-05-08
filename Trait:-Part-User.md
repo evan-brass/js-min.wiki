@@ -1,0 +1,5 @@
+The part user interface has one property and two methods.  
+
+The property is "acceptTypes" and should be an array of node types which this expression / part user can be bound too.  The instance will throw an error if the expression matches to a part that is not in it's list of accepted types.  Some expressions can only be used with a certain parts.  For example, instances can be a part user but they can only be put in a node part.  Event listeners can only be placed in attribute parts.  When you're writing your own expressions, you can decide what parts they may be bound to.  The possible types come from the parts and are currently: "node", "attribute", and "attribute-value".
+
+The two methods are bind(part) and unbind().  These are called in time with the instance's life cycle.  When the instance is bound, it binds all of it's expressions to it's parts.  When it is unbound, it unbinds it's expressions from it's parts.  In the case of an example event listener expression, you would want to add and remove your event listeners in these functions.
